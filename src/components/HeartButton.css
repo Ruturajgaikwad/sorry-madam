@@ -1,0 +1,113 @@
+.heart-button-section {
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.button-area {
+  position: relative;
+  display: inline-block;
+  margin-top: 30px;
+  min-width: 250px;
+  min-height: 100px;
+}
+
+.love-button {
+  background: linear-gradient(135deg, #ff6b9d, #ff9de2);
+  border: none;
+  padding: 20px 50px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 25px rgba(255, 107, 157, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.love-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: 0.5s;
+}
+
+.love-button:hover::before {
+  left: 100%;
+}
+
+.love-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 35px rgba(255, 107, 157, 0.6);
+}
+
+.love-button:active {
+  transform: scale(0.95);
+}
+
+.button-heart {
+  font-size: 1.5rem;
+  animation: buttonHeartBeat 1s ease-in-out infinite;
+}
+
+@keyframes buttonHeartBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+}
+
+.explosion-heart {
+  position: absolute;
+  pointer-events: none;
+  animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(0, 0) scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+      calc(cos(var(--angle)) * var(--distance)),
+      calc(sin(var(--angle)) * var(--distance))
+    ) scale(1) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.love-message {
+  color: #ff9de2;
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  margin-top: 30px;
+  animation: messagePopIn 0.5s ease forwards;
+}
+
+@keyframes messagePopIn {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+  50% { transform: scale(1.2) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.click-counter {
+  color: #c9a0dc;
+  font-size: 0.95rem;
+  margin-top: 15px;
+  min-height: 25px;
+}

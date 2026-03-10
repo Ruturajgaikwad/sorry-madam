@@ -1,0 +1,164 @@
+.envelope-section {
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+
+.envelope-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.envelope-wrapper {
+  position: relative;
+  cursor: pointer;
+  margin-top: 20px;
+  /* Give enough space above for the letter to slide up */
+  margin-bottom: 40px;
+  padding-top: 450px;
+}
+
+.envelope {
+  width: 320px;
+  height: 200px;
+  position: relative;
+  z-index: 10;
+  transition: transform 0.5s ease;
+}
+
+.envelope-body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff9de2, #ff6b9d);
+  border-radius: 0 0 15px 15px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+  z-index: 10;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 120px solid #e085c2;
+  z-index: 12;
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+
+.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 8;
+}
+
+.envelope-prompt {
+  color: white;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.3rem;
+  animation: promptPulse 1.5s ease-in-out infinite;
+  z-index: 11;
+  position: relative;
+}
+
+@keyframes promptPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* ===== THE LETTER ===== */
+.letter {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  width: 290px;
+  background: linear-gradient(180deg, #fff9f0, #fff5f5);
+  border-radius: 10px;
+  padding: 30px 25px;
+  z-index: 9;
+  opacity: 0;
+  transition: all 0.8s ease 0.3s;
+  box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+  max-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.letter.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-30px);
+  max-height: 800px;
+  z-index: 15;
+  pointer-events: auto;
+}
+
+.letter-content {
+  text-align: center;
+}
+
+.letter-decoration {
+  font-size: 1.2rem;
+  margin: 10px 0;
+  letter-spacing: 5px;
+}
+
+.letter-content h3 {
+  font-family: 'Dancing Script', cursive;
+  color: #e05297;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.letter-content p {
+  color: #5a3e4b;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.letter-signature {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.letter-signature p {
+  text-align: right;
+  color: #e05297;
+  font-style: italic;
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.3rem !important;
+  color: #ff6b9d !important;
+}
+
+@media (max-width: 400px) {
+  .envelope {
+    width: 280px;
+    height: 180px;
+  }
+  .envelope-flap {
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #e085c2;
+  }
+  .letter {
+    width: 250px;
+    padding: 20px 15px;
+  }
+}
